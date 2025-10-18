@@ -63,8 +63,28 @@ public class Zoo {
 
 //suppression de tab
    public boolean removeAnimal(Animal animal){
+       if (animal == null || animalCount == 0) {
+           return false;
+       }
 
+       int indexToRemove = -1;
+       for (int i = 0; i < animalCount; i++) {
+           if (animals[i] == animal) { // match by reference
+               indexToRemove = i;
+               break;
+           }
+       }
 
+       if (indexToRemove == -1) {
+           return false;
+       }
+
+       for (int i = indexToRemove; i < animalCount - 1; i++) {
+           animals[i] = animals[i + 1];
+       }
+       animals[animalCount - 1] = null;
+       animalCount--;
+       return true;
    }
 
 
